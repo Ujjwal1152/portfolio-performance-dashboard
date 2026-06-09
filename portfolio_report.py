@@ -199,7 +199,8 @@ def holdings_table(prices: pd.DataFrame, holdings: dict[str, float]) -> pd.DataF
 # ----------------------------------------------------------------------------
 # CHARTS
 # ----------------------------------------------------------------------------
-def make_charts(value: pd.Series, benchmark: pd.Series | None, outdir: str) -> dict[str, str]:
+def make_charts(value: pd.Series, benchmark: pd.Series | None, outdir: str,
+                bench_label: str = BENCHMARK) -> dict[str, str]:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -213,7 +214,7 @@ def make_charts(value: pd.Series, benchmark: pd.Series | None, outdir: str) -> d
     ax.plot(value.index, value / value.iloc[0] * 100, color="#2563eb", lw=2, label="Portfolio")
     if benchmark is not None:
         ax.plot(benchmark.index, benchmark / benchmark.iloc[0] * 100, color="#9ca3af",
-                lw=1.5, ls="--", label=f"{BENCHMARK} (benchmark)")
+                lw=1.5, ls="--", label=f"{bench_label} (benchmark)")
     ax.set_title("Growth of 100", fontweight="bold")
     ax.legend(frameon=False)
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %y"))
